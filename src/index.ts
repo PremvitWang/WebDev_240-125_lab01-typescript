@@ -104,7 +104,7 @@ function fetchProductById(id: number) : Promise<Product>{
     return new Promise((resolve , reject) =>{
         setTimeout(() => {
             const found = mockProducts.find((p) => p.id === id);
-            found ? resolve(found) : reject(new Error (`ไม่พบสินค้า ณฏ ${id} ในระบบ`));
+            found ? resolve(found) : reject(new Error (`ไม่พบสินค้า ID ${id} ในระบบ`));
         }, 1000);
     });
 }
@@ -138,6 +138,7 @@ async function processCustomerOrder(items: OrderItem[]) {
     console.log(`ยอดรวม : ${grandTotal} บาท`);
     if(failedLines.length > 0 ) {
         console.log("==รายการที่ถูกข้าม==");
+        failedLines.forEach((line) => console.log(line));
     }
     console.log("=======================")
 }
@@ -157,7 +158,7 @@ async function runStep3Check(){
 
     console.log("\n### ออเดอร์ 3: สั่งเกิน / สินค้าเลิกขาย");
     await processCustomerOrder([
-        {productId: 5 , quantity: 10},
+        {productId: 8 , quantity: 20},
         {productId: 3, quantity: 1},
     ]);
 
